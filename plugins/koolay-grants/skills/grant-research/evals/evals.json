@@ -1,0 +1,23 @@
+{
+  "skill_name": "grant-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're a small arts education nonprofit in California, about $400k in annual revenue. Can you find grants we actually qualify for with a deadline in the next three months? I want to know which ones are worth our time.",
+      "expected_output": "A ranked shortlist from search_grants with fit scores and deadlines, each justified via explain_fit; a clear 'next step' per grant; offers to go deeper.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Is the Hewlett Foundation a good fit for our organization, and when is the best time to apply? We do environmental advocacy work in the Bay Area.",
+      "expected_output": "A verdict-first funder assessment using funder_profile / what_they_fund / best_time_to_apply / funder_last_active, with the application window and a note to confirm on the funder's own portal.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Who else might fund us? We run a food bank in Texas. I want a list of foundations that already give to organizations like ours.",
+      "expected_output": "A prospect list built from similar_nonprofits + funders_of on the peers, with brief reasoning; not a generic list.",
+      "files": []
+    }
+  ]
+}

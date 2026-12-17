@@ -1,0 +1,8 @@
+{
+  "name": "koolay-grants",
+  "version": "0.1.0",
+  "description": "Grant research for nonprofits using Koolay GrantHub. Find grants you qualify for, evaluate fit, and research funders — via the koolay-granthub MCP server.",
+  "author": { "name": "Koolay" },
+  "homepage": "https://koolay.com",
+  "keywords": ["nonprofit", "grants", "fundraising", "granthub", "koolay", "mcp"]
+}

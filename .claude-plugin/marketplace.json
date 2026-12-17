@@ -1,0 +1,15 @@
+{
+  "name": "koolay-skills",
+  "owner": { "name": "Koolay", "url": "https://koolay.com" },
+  "metadata": {
+    "description": "Official Koolay skills for Claude: grant research and more, powered by Koolay's MCP servers.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "koolay-grants",
+      "source": "./plugins/koolay-grants",
+      "description": "Grant research for nonprofits using Koolay GrantHub (find grants, evaluate fit, research funders) via the koolay-granthub MCP server."
+    }
+  ]
+}
