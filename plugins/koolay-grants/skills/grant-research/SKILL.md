@@ -111,11 +111,20 @@ unless asked.
 
 ## Setup (if the tools aren't available)
 
-If no `koolay-granthub` tools are present, the MCP server isn't connected. Tell
-the user to add it: in Koolay admin → Developer → API Keys, create a key with
-the **grants:mcp** scope, then add the `koolay-granthub` server to their Claude
-config with that key as a Bearer token. The server is read-only and requires a
-plan that includes GrantHub.
+If no `koolay-granthub` tools are present, the MCP server isn't connected. This
+plugin already ships the server definition (`.mcp.json`), so the only thing the
+user supplies is their own key, via the `KOOLAY_GRANTHUB_KEY` environment
+variable. Tell them:
+
+1. In Koolay admin → **Developer → API Keys**, create a key with the
+   **grants:mcp** scope (it begins with `koolay_pub_`).
+2. Set it in the environment Claude runs in, then restart Claude:
+   `export KOOLAY_GRANTHUB_KEY=koolay_pub_YOUR_KEY` (add it to your shell
+   profile so it persists).
+
+The server is read-only and requires a plan that includes GrantHub. If the user
+cannot use an environment variable, they can instead register the server
+manually — see the docs below for the exact `claude mcp add` command.
 
 Point them to the repo docs for the exact steps:
 - `docs/using-the-mcp-server.md` — connecting the server and the full tool list.

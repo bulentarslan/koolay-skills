@@ -73,6 +73,28 @@ https://hfnfzuujucjxfcvirnxz.supabase.co/functions/v1/grant-mcp
 
 Authenticate with your key as a Bearer token.
 
+### Recommended: install the plugin and set one environment variable
+
+If you install the `koolay-grants` plugin from this repo's marketplace, the
+server definition ships with it — you do **not** edit any JSON. You only provide
+your key through the `KOOLAY_GRANTHUB_KEY` environment variable:
+
+```
+/plugin marketplace add bulentarslan/koolay-skills
+/plugin install koolay-grants@koolay-skills
+```
+
+Then, in the environment Claude runs in:
+
+```
+export KOOLAY_GRANTHUB_KEY=koolay_pub_YOUR_KEY
+```
+
+Add that line to your shell profile (`~/.zshrc`, `~/.bashrc`) so it persists,
+then restart Claude. The `koolay-granthub` server connects automatically and the
+`grant-research` skill becomes available. The sections below are for connecting
+the server **without** the plugin.
+
 ### Claude Desktop
 
 Edit `claude_desktop_config.json` (Settings → Developer → Edit Config) and add:
