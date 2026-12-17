@@ -7,8 +7,10 @@ description: >-
   time to apply, build an application deadline plan, or look up peer nonprofits and
   who funds them. Trigger it for phrases like "find grants for us", "are we a fit
   for this grant", "who funds organizations like ours", "research this foundation",
-  "what should we apply for", or "build our grant pipeline" — even when the user
-  does not say "GrantHub" or "MCP". Requires the Koolay GrantHub MCP server
+  "what should we apply for", "build our grant pipeline", or "where do we even
+  start looking for grant money" — even when the user does not say "GrantHub" or
+  "MCP", and even for vague, first-time asks about finding grant funding. Requires
+  the Koolay GrantHub MCP server
   (koolay-granthub) to be connected; the tools it exposes are read-only research.
 ---
 
