@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://hfnfzuujucjxfcvirnxz.supabase.co/functions/v1/grant-mcp",
       "headers": {
-        "Authorization": "Bearer ${KOOLAY_GRANTHUB_KEY}"
+        "Authorization": "Bearer ${user_config.api_key}"
       }
     }
   }

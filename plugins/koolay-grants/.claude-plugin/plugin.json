@@ -1,8 +1,23 @@
 {
   "name": "koolay-grants",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Grant research for nonprofits using Koolay GrantHub. Find grants you qualify for, evaluate fit, and research funders — via the koolay-granthub MCP server.",
-  "author": { "name": "Koolay" },
+  "author": { "name": "Koolay", "url": "https://koolay.com" },
   "homepage": "https://koolay.com",
-  "keywords": ["nonprofit", "grants", "fundraising", "granthub", "koolay", "mcp"]
+  "repository": "https://github.com/bulentarslan/koolay-skills",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://koolay.com/legal/privacy.html",
+  "documentationUrl": "https://github.com/bulentarslan/koolay-skills/blob/main/docs/using-the-mcp-server.md",
+  "supportUrl": "https://koolay.com/#contact",
+  "termsOfServiceUrl": "https://koolay.com/legal/terms.html",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["nonprofit", "grants", "fundraising", "granthub", "koolay", "mcp"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Koolay API key",
+      "description": "Your Koolay API key with the grants:mcp scope. Create it in the Koolay admin under Developer -> API Keys. It begins with koolay_pub_. Stored securely by Claude and sent only to the Koolay GrantHub MCP server.",
+      "sensitive": true
+    }
+  }
 }
