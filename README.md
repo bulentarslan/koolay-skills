@@ -14,7 +14,7 @@ payments** across **183.6K funders** and **89K open opportunities**.
 - [`koolay-grants` skill](#koolay-grants--grant-research) — turn Claude into a
   grant-research analyst
 - [Docs](#docs) — using the MCP server, and becoming a member
-- [Install](#install-claude-code)
+- [Install](#install) — Claude Code, Desktop, and web ([full guide](./INSTALL.md))
 
 ---
 
@@ -42,30 +42,29 @@ qualify for, evaluate whether a specific opportunity fits, research funders'
 giving history and best time to apply, and build a prospect list of funders who
 back organizations like yours.
 
-**Prerequisite — connect the GrantHub MCP server.** The skill drives the
-read-only tools exposed by Koolay's `koolay-granthub` MCP server. Before using
-it:
+**Prerequisite — an API key.** The skill drives the read-only tools exposed by
+Koolay's `koolay-granthub` MCP server. In Koolay admin → **Developer → API
+Keys**, create a key with the **`grants:mcp`** scope (requires a plan that
+includes GrantHub). You paste it once when you enable the plugin.
 
-1. In Koolay admin → **Developer → API Keys**, create a key with the
-   **`grants:mcp`** scope (requires a plan that includes GrantHub).
-2. Add the server to your Claude config (Claude Desktop shown):
-   ```json
-   {
-     "mcpServers": {
-       "koolay-granthub": {
-         "url": "https://hfnfzuujucjxfcvirnxz.supabase.co/functions/v1/grant-mcp",
-         "headers": { "Authorization": "Bearer koolay_pub_YOUR_KEY" }
-       }
-     }
-   }
-   ```
-3. Restart Claude.
+**Install it** in Claude Code, Claude Desktop, or Claude on the web — full
+step-by-step for each is in **[INSTALL.md](./INSTALL.md)**. The short version for
+Claude Code:
+
+```
+/plugin marketplace add bulentarslan/koolay-skills
+/plugin install koolay-grants@koolay-skills
+```
+
+(Two separate commands — add the marketplace first, then install.) When the
+plugin enables, Claude prompts you for your `koolay_pub_...` key and stores it
+securely.
 
 Then ask Claude things like *"find education grants we qualify for with a
 deadline in the next 90 days"* or *"is the Hewlett Foundation a fit for us, and
 when should we apply?"*
 
-Full setup and tool reference:
+Full tool reference and the manual (no-plugin) setup:
 **[docs/using-the-mcp-server.md](./docs/using-the-mcp-server.md)**.
 
 ---
@@ -94,7 +93,11 @@ You can still get value from this repo today:
 
 ---
 
-## Install (Claude Code)
+## Install
+
+Step-by-step for **Claude Code, Claude Desktop, and Claude on the web** is in
+**[INSTALL.md](./INSTALL.md)**. Quick version for Claude Code (two separate
+commands):
 
 ```
 /plugin marketplace add bulentarslan/koolay-skills
@@ -103,7 +106,9 @@ You can still get value from this repo today:
 
 ## License
 
-The `koolay-grants` skill is for use by Koolay customers. The Nonprofit Grant
-Playbook is © Koolay and free to read and share with attribution.
+This repo's plugin code is released under the [MIT License](./LICENSE.md). Using
+the `koolay-granthub` MCP server requires a Koolay account and a valid
+`grants:mcp` API key. The Nonprofit Grant Playbook is © Koolay and free to read
+and share with attribution.
 
-© Koolay.
+© 2026 Koolay Inc.
