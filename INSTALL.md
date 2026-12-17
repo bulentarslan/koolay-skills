@@ -133,35 +133,74 @@ options**.
 
 ## 3. Claude on the web (claude.ai)
 
-Plugins you install on your own computer do **not** automatically appear in
-claude.ai or in cloud sessions. You add the plugin to your **claude.ai account**,
-and then it loads in web/cloud sessions.
+Plugins you install on your own computer do **not** appear on claude.ai. There
+are two ways to get Koolay's grant tools on the web. Most people want **Option A**
+(a custom connector) — it is the simplest and gives you the data tools directly.
 
-**Step 1 — Open your plugin settings.**
-Go to **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)**
-(Settings → Customize → Plugins).
+### Option A — Add it as a custom connector (recommended)
 
-**Step 2 — Add the Koolay marketplace / plugin.**
-Add a marketplace by its source, `bulentarslan/koolay-skills`, then enable the
-**koolay-grants** plugin. (You can also upload or pick a listed plugin from the
-same screen.)
+This connects the `koolay-granthub` MCP server to claude.ai. You need a Pro, Max,
+Team, or Enterprise plan to add a custom connector.
+
+**Server URL (you will paste this):**
+
+```
+https://hfnfzuujucjxfcvirnxz.supabase.co/functions/v1/grant-mcp
+```
+
+**Steps (Pro / Max):**
+
+1. Open **[claude.ai/settings/connectors](https://claude.ai/settings/connectors)**
+   (Settings → Connectors).
+2. Click **+ Add** → **Add custom connector**.
+3. Paste the **Server URL** above, then click **Continue**.
+4. Check the name — for example `koolay-granthub`.
+5. Under **Sign-in method**, choose **API key**.
+6. Paste your key (it begins with `koolay_pub_`) into the key field.
+7. For **Send as**, choose **Authorization: Bearer**. Do **not** type the word
+   "Bearer" yourself — Claude adds it. (If your setup expects a different header
+   such as `X-API-Key`, choose **Custom header** instead.)
+8. Click **Add**.
+
+> If there is no **API key** option on your screen, choose **No sign-in** and add
+> the header manually under **Request headers**:
+> `Authorization` = `Bearer koolay_pub_YOUR_KEY`.
+
+**Team / Enterprise:** the **Owner** adds the connector first, under
+**Organization settings → Connectors → Add → Custom → Web**, using the same
+Server URL. Members then open their own **Connectors** page and click
+**Connect**. Everyone uses the same key, i.e. the same Koolay organization.
+
+**Confirm it works.** Start a **new chat** and ask, for example, *"find grants
+for us with a deadline in the next 90 days."* If the connector is active, the
+search runs with fit scores.
+
+> - **Which organization you get:** results come from the organization the key
+>   belongs to. To research a specific tenant (for example BayCC), create the
+>   `grants:mcp` key in that tenant's Koolay account.
+> - **To change the key:** remove the connector and add it again.
+> - **The server must be reachable from the internet** — a `localhost` URL will
+>   not work on the web.
+> - **Never paste your key into the chat itself** — only into the connector's key
+>   field.
+
+### Option B — Add the plugin to your account (keeps the skill)
+
+If you also want the `grant-research` **skill** (not just the raw tools) in
+web/cloud sessions:
+
+1. Go to **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)**
+   (Settings → Customize → Plugins).
+2. Add a marketplace by its source, `bulentarslan/koolay-skills`, then enable the
+   **koolay-grants** plugin.
+3. When the plugin asks for its configuration, paste your `koolay_pub_...` key
+   into the **Koolay API key** field.
+4. Start a **new session**. The `koolay-granthub` tools and the `grant-research`
+   skill are now available.
 
 > On Team and Enterprise plans, your workspace **Owner** may control which
 > marketplaces and plugins members can add. If you cannot add it, ask your Owner
 > to allow `bulentarslan/koolay-skills`.
-
-**Step 3 — Provide your API key.**
-When the plugin asks for its configuration, paste your `koolay_pub_...` key into
-the **Koolay API key** field.
-
-**Step 4 — Start a new session.**
-Open a new Claude session (or a new cloud session). The `koolay-granthub` tools
-and the `grant-research` skill are now available. Ask a grant question to
-confirm.
-
-> Note: claude.ai and cloud sessions load a subset of plugin components. The
-> grant-research skill and the MCP server both work there; see the component
-> support table linked from the Claude plugin docs for specifics.
 
 ---
 

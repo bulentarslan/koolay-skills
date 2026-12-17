@@ -122,6 +122,21 @@ claude mcp add --transport http koolay-granthub \
   --header "Authorization: Bearer koolay_pub_YOUR_KEY"
 ```
 
+### Claude on the web (claude.ai) — custom connector
+
+On a Pro, Max, Team, or Enterprise plan you can add the server as a custom
+connector:
+
+1. Open **Settings → Connectors** ([claude.ai/settings/connectors](https://claude.ai/settings/connectors)).
+2. **+ Add → Add custom connector**, paste the server URL above, **Continue**.
+3. **Sign-in method → API key**, paste your `koolay_pub_...` key, and set
+   **Send as** to **Authorization: Bearer** (Claude adds the word "Bearer").
+4. **Add**, then start a new chat.
+
+Team/Enterprise: the Owner adds it under **Organization settings → Connectors**
+first; members then click **Connect**. Full step-by-step for every surface is in
+[INSTALL.md](../INSTALL.md).
+
 ### Any other MCP client
 
 Point the client at the same URL over **Streamable HTTP**, send the
