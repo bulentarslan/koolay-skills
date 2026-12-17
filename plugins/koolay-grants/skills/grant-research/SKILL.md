@@ -24,16 +24,40 @@ feeds. They never save, apply, or submit — so you can explore freely, and when
 the user wants to act (save a grant, start an application), point them to the
 Koolay admin at their tenant's dashboard.
 
+## Start here (every grant request)
+
+The caller's organization is fixed by the API key. **Never ask the user which
+organization or tenant they are** — you already act on their behalf.
+
+**First step on any grant request: call `whoami`.** It returns the caller's
+organization and its saved **projects** (a project is a stored set of search
+criteria). Use the result silently:
+
+- Note `default_project_id`. Pass it to `search_grants` and `explain_fit` so
+  results use the organization's saved criteria and profile-aware fit. Omit it
+  only when the user explicitly wants a broad, criteria-free scan.
+- If `whoami` returns **one** project, just use it. If it returns **several**
+  and the ask is general, say which project you're using and offer to switch to
+  another by name.
+- If it returns **no** projects, fall back to ad-hoc `search_grants` with the
+  user's stated focus, and mention they can create a project in Koolay admin to
+  get profile-aware fit.
+
 ## What the tools give you
 
 The server exposes these tools (names are stable; call them directly):
 
+- `whoami` — the caller's own organization identity and saved projects, plus a
+  `default_project_id`. Call this first; never ask the user who they are.
 - `search_grants` — search the opportunity pool by keywords, NTEE focus codes,
   states, budget range, and deadline window. Returns up to 25 candidates each
   with a 0-100 **fit** score and a deadline. This is your starting point for
-  "what should we apply for".
+  "what should we apply for". Pass `project_id` (the `default_project_id` from
+  `whoami`) to use the org's saved criteria; any keywords/states/budget you also
+  pass override the project's saved values.
 - `explain_fit` — explain why a specific opportunity does or doesn't fit, with a
   factor breakdown. Use it after `search_grants` to justify a recommendation.
+  Pass `project_id` for the org's stored, profile-aware fit factors.
 - `funder_profile` — a funder's giving profile. `what_they_fund` — the causes,
   geographies, and sizes a funder supports. `best_time_to_apply` — timing signal
   from the funder's historical cadence. `funder_last_active` — recency of giving.

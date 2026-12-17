@@ -33,8 +33,9 @@ One customer's key can never read another customer's data.
 
 | Tool | What it answers |
 | --- | --- |
-| `search_grants` | "What should we apply for?" — searches the opportunity pool by keywords, focus area, state, budget, and deadline window; returns candidates with a 0–100 fit score and a deadline. |
-| `explain_fit` | "Why does this grant fit (or not)?" — a factor-by-factor breakdown for one opportunity. |
+| `whoami` | "Who am I?" — the caller's own organization and its saved projects (search-criteria sets), with a `default_project_id`. Called first; the organization is fixed by your API key, so the client never asks which org you are. |
+| `search_grants` | "What should we apply for?" — searches the opportunity pool by keywords, focus area, state, budget, and deadline window; returns candidates with a 0–100 fit score and a deadline. Pass `project_id` (from `whoami`) to use your saved criteria and profile-aware fit. |
+| `explain_fit` | "Why does this grant fit (or not)?" — a factor-by-factor breakdown for one opportunity. Pass `project_id` for your stored, profile-aware fit factors. |
 | `funder_profile` | A funder's giving profile. |
 | `what_they_fund` | The causes, geographies, and grant sizes a funder supports. |
 | `best_time_to_apply` | Timing signal from a funder's historical giving cadence. |
